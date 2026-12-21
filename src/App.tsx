@@ -314,7 +314,7 @@ function ContactSection({ t }: { t: Copy }) {
   return (
     <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-36">
       <SectionHeading id="contact-heading" icon={Mail} tone="cyan" title={t.contactTitle}>
-        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-400">{t.contactIntro(CONTACT_EMAIL)}</p>
+        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-400">{t.contactIntro}</p>
       </SectionHeading>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.8fr)]">
         <form onSubmit={onSubmit} noValidate className="rounded-2xl border border-slate-800 bg-slate-900/50 p-5 sm:p-6">
@@ -389,7 +389,7 @@ function ContactSection({ t }: { t: Copy }) {
             <p role="alert" className="mt-4 text-sm text-rose-300">{t.inquiryInvalid}</p>
           )}
           {status === 'opened' && (
-            <p role="status" className="mt-4 text-sm leading-relaxed text-emerald-300">{t.inquiryOpened(CONTACT_EMAIL)}</p>
+            <p role="status" className="mt-4 text-sm leading-relaxed text-emerald-300">{t.inquiryOpened}</p>
           )}
         </form>
         <aside className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900/40 p-5 sm:p-6">
@@ -520,14 +520,13 @@ function App() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(8,47,73,0.55),_rgba(2,6,23,0.88)_55%,_#020617)]" />
         </div>
         <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-14 text-center sm:px-6 sm:pb-24 sm:pt-20">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200/90">{t.eyebrow}</p>
-          <h1 className="mb-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">
-            Christopher P. <span className="text-cyan-300">Drosos</span>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-200/90 sm:tracking-[0.22em]">{t.eyebrow}</p>
+          <h1 className="mx-auto mb-6 max-w-4xl text-balance text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+            {t.heroTitle}
           </h1>
-          <p className="mx-auto mb-4 max-w-3xl text-lg font-light leading-relaxed text-slate-300 sm:text-2xl">
+          <p className="mx-auto mb-8 max-w-3xl text-lg font-light leading-relaxed text-slate-300 sm:text-2xl">
             {t.heroBody}
           </p>
-          <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">{t.heroNote}</p>
 
           <div className="mb-8 flex justify-center">
             <a
@@ -618,7 +617,7 @@ function App() {
 
         <section id="android" aria-labelledby="android-heading" className="scroll-mt-36">
           <SectionHeading id="android-heading" icon={Smartphone} tone="cyan" title={t.androidTitle}>
-            <p className="mt-1 text-sm text-slate-400">{t.androidCount(apps.length)}</p>
+            <p className="mt-1 text-sm text-slate-400">{t.androidIntro}</p>
           </SectionHeading>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
             {apps.map((app) => (
@@ -629,7 +628,7 @@ function App() {
 
         <section id="code" aria-labelledby="code-heading" className="scroll-mt-36">
           <SectionHeading id="code-heading" icon={Code2} tone="emerald" title={t.codeTitle}>
-            <p className="mt-1 text-sm text-slate-400">{t.codeCount(codeExamples.length)}</p>
+            <p className="mt-1 text-sm text-slate-400">{t.codeIntro}</p>
           </SectionHeading>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
             {codeExamples.map((code) => (

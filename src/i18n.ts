@@ -10,8 +10,8 @@ export type Copy = {
   navLabel: string;
   nav: Array<{ href: string; label: string }>;
   eyebrow: string;
+  heroTitle: string;
   heroBody: string;
-  heroNote: string;
   cta: string;
   stats: { websites: string; apps: string; code: string };
   servicesTitle: string;
@@ -27,11 +27,11 @@ export type Copy = {
   offline: string;
   technologies: string;
   androidTitle: string;
-  androidCount: (count: number) => string;
+  androidIntro: string;
   codeTitle: string;
-  codeCount: (count: number) => string;
+  codeIntro: string;
   contactTitle: string;
-  contactIntro: (email: string) => string;
+  contactIntro: string;
   name: string;
   email: string;
   service: string;
@@ -41,8 +41,8 @@ export type Copy = {
   messagePlaceholder: string;
   servicePlaceholder: string;
   submit: string;
+  inquiryOpened: string;
   serviceOptions: Array<{ value: string; label: string }>;
-  inquiryOpened: (email: string) => string;
   inquiryInvalid: string;
   direct: string;
   profiles: string;
@@ -69,39 +69,37 @@ const copy: Record<Lang, Copy> = {
       { href: '#code', label: 'Code' },
       { href: '#contact', label: 'Contact' },
     ],
-    eyebrow: 'Websites & E-shops',
+    eyebrow: 'Websites & E-shops · Athens, Greece',
+    heroTitle: 'Websites and e-shops built to stand out and convert.',
     heroBody:
-      'I build business websites and e-shops for clients who want to be found and to sell. WordPress, WooCommerce, technical SEO, speed, and maintenance — from Athens, Greece.',
-    heroNote:
-      'Android apps and code examples stay further down, as a record of the engineering behind the websites.',
+      'I design and build fast business websites and WooCommerce stores with a focus on technical SEO, performance, and reliable ongoing support.',
     cta: 'Request a Quote',
     stats: { websites: 'Websites', apps: 'Android apps', code: 'Code examples' },
     servicesTitle: 'Services',
-    servicesIntro:
-      'Most requests now are for a website: clear pages, an online shop when there is something to sell, measurement, and someone to keep it healthy.',
+    servicesIntro: 'Business websites, e-shops, search visibility, and ongoing support.',
     services: [
       {
         title: 'Business Websites',
-        body: 'WordPress and custom responsive builds, shaped around how the business actually works.',
+        body: 'Clear, responsive WordPress sites that present the business and make it easy to get in touch.',
       },
       {
         title: 'E-shops',
-        body: 'WooCommerce shops with payments, shipping, and a checkout aimed at conversions.',
+        body: 'WooCommerce shops with payments, shipping, and a checkout that helps people buy.',
       },
       {
         title: 'Technical SEO & Analytics',
-        body: 'Google Analytics 4, Search Console, and Consent Mode, with measurement that respects GDPR.',
+        body: 'So the site can be found: technical SEO, Google Analytics, Search Console, and privacy-friendly cookies.',
       },
       {
         title: 'Speed, Security & Maintenance',
-        body: 'Core Web Vitals, caching, backups, and updates so the site stays fast and safe.',
+        body: 'A fast, secure site, with backups and updates looked after over time.',
       },
     ],
     websitesTitle: 'Websites',
     filterLabel: 'Filter websites by category',
     emptyWebsites: 'No websites in this category.',
-    websiteCount: (count) => (count === 1 ? '1 website' : `${count} websites`),
-    websiteFiltered: (count, category) => `${count} in ${category}`,
+    websiteCount: (count) => (count === 1 ? '1 client website' : `${count} client websites`),
+    websiteFiltered: (count, category) => (count === 1 ? `1 in ${category}` : `${count} in ${category}`),
     categories: {
       All: 'All',
       'E-shop': 'E-shop',
@@ -114,32 +112,31 @@ const copy: Record<Lang, Copy> = {
     archive: 'ARCHIVE',
     offline: 'OFFLINE',
     technologies: 'Technologies',
-    androidTitle: 'Android Applications',
-    androidCount: (count) => (count === 1 ? '1 published project' : `${count} published projects`),
-    codeTitle: 'Code Examples',
-    codeCount: (count) => (count === 1 ? '1 public repository' : `${count} public repositories`),
+    androidTitle: 'Android apps',
+    androidIntro: 'Selected Android apps, on Google Play and CodeCanyon.',
+    codeTitle: 'Code',
+    codeIntro: 'Selected code samples in C# and MQL4.',
     contactTitle: 'Contact',
-    contactIntro: (email) =>
-      `Tell me about the project. The form opens an email draft to ${email}. Nothing is stored on the server.`,
+    contactIntro:
+      "Planning a new website or upgrading your e-shop? Tell me a bit about your project and I'll get back to you soon.",
     name: 'Name',
     email: 'Email',
     service: 'Service',
     message: 'Message',
     namePlaceholder: 'Your name',
     emailPlaceholder: 'you@company.com',
-    messagePlaceholder: 'A few lines about the business and what the site should do.',
+    messagePlaceholder: 'What the business does, and what you want the site to do.',
     servicePlaceholder: 'Select a service',
-    submit: 'Send inquiry',
+    submit: 'Send Message',
     serviceOptions: [
       { value: 'Website', label: 'Website' },
       { value: 'E-shop', label: 'E-shop' },
       { value: 'SEO & Speed', label: 'SEO & Speed' },
       { value: 'Maintenance', label: 'Maintenance' },
     ],
-    inquiryOpened: (email) =>
-      `Your email app should open with the message ready to send. If it does not, write directly to ${email}.`,
-    inquiryInvalid: 'Please add your name, a valid email, the service you need, and a short message.',
-    direct: 'Or write directly',
+    inquiryOpened: 'Thanks! Your email app opened with your message ready — just hit send.',
+    inquiryInvalid: 'Add your name, a valid email, the service, and a short message.',
+    direct: 'Email',
     profiles: 'Profiles',
     footer: (year) => `© ${year} Christopher P. Drosos. All rights reserved.`,
     previewAlt: (name) => `${name} homepage preview`,
@@ -162,39 +159,37 @@ const copy: Record<Lang, Copy> = {
       { href: '#code', label: 'Κώδικας' },
       { href: '#contact', label: 'Επικοινωνία' },
     ],
-    eyebrow: 'Ιστοσελίδες & E-shops',
+    eyebrow: 'Κατασκευή Ιστοσελίδων & E-shops · Αθήνα',
+    heroTitle: 'Ιστοσελίδες και e-shops που ξεχωρίζουν και φέρνουν αποτελέσματα.',
     heroBody:
-      'Φτιάχνω εταιρικές ιστοσελίδες και ηλεκτρονικά καταστήματα για πελάτες που θέλουν να φαίνονται και να πουλάνε. WordPress, WooCommerce, τεχνικό SEO, ταχύτητα και συντήρηση — από την Αθήνα.',
-    heroNote:
-      'Οι εφαρμογές Android και τα παραδείγματα κώδικα μένουν πιο κάτω, ως απόδειξη της τεχνικής δουλειάς πίσω από τις ιστοσελίδες.',
+      'Σχεδιάζω και υλοποιώ γρήγορες εταιρικές ιστοσελίδες και ηλεκτρονικά καταστήματα σε WordPress & WooCommerce, με έμφαση στο τεχνικό SEO, την ταχύτητα και τη συνεχή υποστήριξη.',
     cta: 'Ζητήστε Προσφορά',
     stats: { websites: 'Ιστοσελίδες', apps: 'Εφαρμογές Android', code: 'Παραδείγματα κώδικα' },
     servicesTitle: 'Υπηρεσίες',
-    servicesIntro:
-      'Τα περισσότερα αιτήματα σήμερα είναι για ιστοσελίδα: καθαρές σελίδες, ηλεκτρονικό κατάστημα όταν υπάρχει κάτι να πουληθεί, μέτρηση, και κάποιον να τη συντηρεί.',
+    servicesIntro: 'Εταιρικές ιστοσελίδες, e-shops, εμφάνιση στην αναζήτηση και συνεχής υποστήριξη.',
     services: [
       {
         title: 'Εταιρικές Ιστοσελίδες',
-        body: 'WordPress και custom responsive υλοποιήσεις, προσαρμοσμένες στο πώς δουλεύει πραγματικά η επιχείρηση.',
+        body: 'Καθαρές, responsive ιστοσελίδες σε WordPress, που παρουσιάζουν την επιχείρηση και διευκολύνουν την επικοινωνία.',
       },
       {
         title: 'Ηλεκτρονικά Καταστήματα',
-        body: 'Καταστήματα WooCommerce με πληρωμές, αποστολές και checkout ρυθμισμένο για μετατροπές.',
+        body: 'Καταστήματα WooCommerce με πληρωμές, αποστολές και μια αγορά που βοηθάει τον πελάτη να ολοκληρώσει την παραγγελία.',
       },
       {
         title: 'SEO & Analytics',
-        body: 'Google Analytics 4, Search Console και Consent Mode, με μέτρηση που σέβεται το GDPR.',
+        body: 'Για να σας βρίσκουν: τεχνικό SEO, Google Analytics, Search Console και cookies με σεβασμό στην ιδιωτικότητα.',
       },
       {
         title: 'Ταχύτητα, Ασφάλεια & Υποστήριξη',
-        body: 'Core Web Vitals, caching, αντίγραφα ασφαλείας και ενημερώσεις, ώστε η ιστοσελίδα να μένει γρήγορη και ασφαλής.',
+        body: 'Γρήγορη και ασφαλής ιστοσελίδα, με αντίγραφα ασφαλείας και ενημερώσεις στο χρόνο.',
       },
     ],
     websitesTitle: 'Ιστοσελίδες',
     filterLabel: 'Φιλτράρισμα ιστοσελίδων ανά κατηγορία',
     emptyWebsites: 'Δεν υπάρχουν ιστοσελίδες σε αυτή την κατηγορία.',
-    websiteCount: (count) => (count === 1 ? '1 ιστοσελίδα' : `${count} ιστοσελίδες`),
-    websiteFiltered: (count, category) => `${count} · ${category}`,
+    websiteCount: (count) => (count === 1 ? '1 ιστοσελίδα πελάτη' : `${count} ιστοσελίδες πελατών`),
+    websiteFiltered: (count, category) => (count === 1 ? `1 στην κατηγορία ${category}` : `${count} στην κατηγορία ${category}`),
     categories: {
       All: 'Όλα',
       'E-shop': 'E-shop',
@@ -208,19 +203,19 @@ const copy: Record<Lang, Copy> = {
     offline: 'OFFLINE',
     technologies: 'Τεχνολογίες',
     androidTitle: 'Εφαρμογές Android',
-    androidCount: (count) => (count === 1 ? '1 δημοσιευμένο έργο' : `${count} δημοσιευμένα έργα`),
-    codeTitle: 'Παραδείγματα κώδικα',
-    codeCount: (count) => (count === 1 ? '1 δημόσιο αποθετήριο' : `${count} δημόσια αποθετήρια`),
+    androidIntro: 'Επιλεγμένες εφαρμογές Android, στο Google Play και στο CodeCanyon.',
+    codeTitle: 'Κώδικας',
+    codeIntro: 'Επιλεγμένα παραδείγματα κώδικα σε C# και MQL4.',
     contactTitle: 'Επικοινωνία',
-    contactIntro: (email) =>
-      `Πείτε μου για το έργο. Η φόρμα ανοίγει προσχέδιο email στο ${email}. Δεν αποθηκεύεται τίποτα στον server.`,
+    contactIntro:
+      'Θέλετε μια νέα ιστοσελίδα ή αναβάθμιση του e-shop σας; Στείλτε μου λίγα λόγια για το έργο σας και θα επικοινωνήσω σύντομα μαζί σας.',
     name: 'Όνομα',
     email: 'Email',
     service: 'Υπηρεσία',
     message: 'Μήνυμα',
     namePlaceholder: 'Το όνομά σας',
     emailPlaceholder: 'you@company.com',
-    messagePlaceholder: 'Λίγες γραμμές για την επιχείρηση και τι πρέπει να κάνει η ιστοσελίδα.',
+    messagePlaceholder: 'Τι κάνει η επιχείρηση και τι θέλετε να κάνει η ιστοσελίδα.',
     servicePlaceholder: 'Επιλέξτε υπηρεσία',
     submit: 'Αποστολή μηνύματος',
     serviceOptions: [
@@ -229,10 +224,9 @@ const copy: Record<Lang, Copy> = {
       { value: 'SEO & Speed', label: 'SEO & Ταχύτητα' },
       { value: 'Maintenance', label: 'Συντήρηση' },
     ],
-    inquiryOpened: (email) =>
-      `Η εφαρμογή email θα ανοίξει με το μήνυμα έτοιμο για αποστολή. Αν δεν ανοίξει, γράψτε απευθείας στο ${email}.`,
-    inquiryInvalid: 'Συμπληρώστε όνομα, έγκυρο email, την υπηρεσία που χρειάζεστε και ένα σύντομο μήνυμα.',
-    direct: 'Ή γράψτε απευθείας',
+    inquiryOpened: 'Ευχαριστώ! Άνοιξε η εφαρμογή email σας με έτοιμο το μήνυμα — πατήστε αποστολή για να το λάβω.',
+    inquiryInvalid: 'Συμπληρώστε όνομα, έγκυρο email, υπηρεσία και ένα σύντομο μήνυμα.',
+    direct: 'Email',
     profiles: 'Προφίλ',
     footer: (year) => `© ${year} Christopher P. Drosos. Με επιφύλαξη παντός δικαιώματος.`,
     previewAlt: (name) => `Προεπισκόπηση αρχικής — ${name}`,
