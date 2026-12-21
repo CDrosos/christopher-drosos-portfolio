@@ -471,15 +471,26 @@ function App() {
       </a>
 
       <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 pt-3 sm:px-6">
-          <a href="#top" className="flex min-w-0 items-center gap-3">
-            <span className="inline-flex h-9 min-w-9 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-1.5 text-sm font-bold tracking-tight">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 sm:px-6 md:h-16 md:flex-nowrap md:gap-4 md:py-0">
+          <a href="#top" className="flex shrink-0 items-center gap-3">
+            <span className="inline-flex h-9 min-w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-1.5 text-sm font-bold tracking-tight">
               <span className="text-cyan-300">C</span>
               <span className="text-fuchsia-300">D</span>
             </span>
-            <span className="truncate font-semibold text-white">Christopher Drosos</span>
+            <span className="whitespace-nowrap font-semibold text-white">Christopher Drosos</span>
           </a>
-          <div role="group" aria-label={t.languageLabel} className="inline-flex shrink-0 items-center rounded-full border border-slate-700 bg-slate-900 p-0.5 text-xs font-semibold tracking-wide">
+          <nav aria-label={t.navLabel} className="order-last flex w-full flex-wrap items-center gap-1 md:order-none md:w-auto md:flex-1 md:flex-nowrap md:justify-end md:gap-0.5">
+            {t.nav.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-800 hover:text-white md:px-2.5 lg:px-3"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+          <div role="group" aria-label={t.languageLabel} className="ml-auto inline-flex shrink-0 items-center rounded-full border border-slate-700 bg-slate-900 p-0.5 text-xs font-semibold tracking-wide md:ml-0">
             <button
               type="button"
               aria-pressed={lang === 'el'}
@@ -499,17 +510,6 @@ function App() {
             </button>
           </div>
         </div>
-        <nav aria-label={t.navLabel} className="mx-auto flex max-w-7xl flex-wrap gap-1 px-4 pb-3 pt-2 sm:px-6">
-          {t.nav.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-full px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-800 hover:text-white"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
         <div className="h-px bg-gradient-to-r from-cyan-400/0 via-cyan-300/80 to-fuchsia-400/80" />
       </header>
 
