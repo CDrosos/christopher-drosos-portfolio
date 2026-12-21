@@ -11,11 +11,23 @@ type PortfolioSiteRow = {
 };
 
 function mapRow(row: PortfolioSiteRow): Website {
-  return {
+  return applyAuditedLink({
     name: row.name,
     url: row.url,
     type: row.categories,
     isDead: row.is_dead || undefined,
+  });
+}
+
+/** Keep HTTPS upgrades and offline flags from the audited fallback list when the database row is older. */
+function applyAuditedLink(site: Website): Website {
+  const audited = fallbackWebsites.find((item) => item.name === site.name);
+  if (!audited) return site;
+  return {
+    ...site,
+    url: audited.url,
+    isDead: Boolean(site.isDead || audited.isDead) || undefined,
+    thumb: audited.thumb ?? site.thumb,
   };
 }
 
