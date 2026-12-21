@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://christopher-drosos-portfolio.exoskeletor.workers.dev/sitemap.xml

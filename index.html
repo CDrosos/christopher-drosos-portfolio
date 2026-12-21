@@ -2,15 +2,108 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('cd-lang');
+          var lang =
+            saved === 'el' || saved === 'en'
+              ? saved
+              : (navigator.language || '').toLowerCase().indexOf('el') === 0
+                ? 'el'
+                : 'en';
+          document.documentElement.lang = lang;
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://christopher-drosos-portfolio.exoskeletor.workers.dev/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfolio of Christopher P. Drosos, software developer. Websites, Android applications, and code examples."
+      content="Business websites and WooCommerce e-shops by Christopher Drosos in Athens. WordPress, technical SEO, speed, and maintenance — plus Android apps and code samples."
     />
     <meta name="theme-color" content="#020617" />
     <meta name="color-scheme" content="dark" />
-    <title>Christopher P. Drosos - Portfolio</title>
+    <meta property="og:title" content="Christopher Drosos — Websites &amp; E-shops | Athens, Greece" />
+    <meta
+      property="og:description"
+      content="Business websites and WooCommerce e-shops by Christopher Drosos in Athens. WordPress, technical SEO, speed, and maintenance — plus Android apps and code samples."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://christopher-drosos-portfolio.exoskeletor.workers.dev/" />
+    <meta property="og:image" content="https://christopher-drosos-portfolio.exoskeletor.workers.dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Christopher Drosos — Websites &amp; E-shops, Athens, Greece" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="el_GR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Christopher Drosos — Websites &amp; E-shops | Athens, Greece" />
+    <meta
+      name="twitter:description"
+      content="Business websites and WooCommerce e-shops by Christopher Drosos in Athens. WordPress, technical SEO, speed, and maintenance — plus Android apps and code samples."
+    />
+    <meta name="twitter:image" content="https://christopher-drosos-portfolio.exoskeletor.workers.dev/og-image.png" />
+    <meta name="twitter:image:alt" content="Christopher Drosos — Websites &amp; E-shops, Athens, Greece" />
+    <title>Christopher Drosos — Websites &amp; E-shops | Athens, Greece</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://christopher-drosos-portfolio.exoskeletor.workers.dev/#person",
+            "name": "Christopher Drosos",
+            "alternateName": "Christopher P. Drosos",
+            "jobTitle": "Web Developer",
+            "url": "https://christopher-drosos-portfolio.exoskeletor.workers.dev/",
+            "image": "https://christopher-drosos-portfolio.exoskeletor.workers.dev/og-image.png",
+            "email": "mailto:exoskeletor@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Athens",
+              "addressCountry": "GR"
+            },
+            "sameAs": [
+              "https://www.linkedin.com/in/christopher-drosos-88561417",
+              "https://github.com/CDrosos",
+              "https://play.google.com/store/apps/developer?id=Christopher+Drosos",
+              "https://play.google.com/store/apps/developer?id=Chr.+Drosos",
+              "https://x.com/ChristDrosos",
+              "https://codecanyon.net/user/c_drosos/portfolio"
+            ]
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://christopher-drosos-portfolio.exoskeletor.workers.dev/#service",
+            "name": "Christopher Drosos — Websites & E-shops",
+            "description": "Business websites and WooCommerce e-shops in Athens, Greece. WordPress, technical SEO, speed, security, and maintenance.",
+            "url": "https://christopher-drosos-portfolio.exoskeletor.workers.dev/",
+            "image": "https://christopher-drosos-portfolio.exoskeletor.workers.dev/og-image.png",
+            "email": "mailto:exoskeletor@gmail.com",
+            "areaServed": {
+              "@type": "City",
+              "name": "Athens"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Athens",
+              "addressCountry": "GR"
+            },
+            "provider": {
+              "@id": "https://christopher-drosos-portfolio.exoskeletor.workers.dev/#person"
+            },
+            "serviceType": [
+              "Business websites",
+              "E-shops",
+              "Technical SEO",
+              "Website maintenance"
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-slate-950 text-slate-200">
     <div id="root"></div>
