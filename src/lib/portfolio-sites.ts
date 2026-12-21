@@ -27,6 +27,7 @@ function applyAuditedLink(site: Website): Website {
     ...site,
     url: audited.url,
     isDead: Boolean(site.isDead || audited.isDead) || undefined,
+    thumb: audited.thumb ?? site.thumb,
   };
 }
 
