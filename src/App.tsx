@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Mail,
   Github,
+  Instagram,
   type LucideIcon,
 } from 'lucide-react';
 import { fallbackWebsites } from './data/fallback-websites';
@@ -416,6 +417,11 @@ function ContactSection({ t }: { t: Copy }) {
               <li>
                 <a href={PROFILE.x} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center gap-2 text-slate-100 hover:text-cyan-200">
                   <XIcon className="h-4 w-4" /> X
+                </a>
+              </li>
+              <li>
+                <a href={PROFILE.instagram} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center gap-2 text-slate-100 hover:text-cyan-200">
+                  <Instagram className="h-4 w-4" aria-hidden="true" /> Instagram
                 </a>
               </li>
             </ul>
